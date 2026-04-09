@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Practical Assignments</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>jQuery Practical Assignments</h1>
+
+        <!-- Practical 1: Hide a paragraph using jQuery -->
+        <section class="card">
+            <h2>1. Hide a paragraph using jQuery</h2>
+            <p class="note">The paragraph below is hidden as soon as the page loads (see script.js: <code>$(".para-to-hide").hide();</code>).</p>
+            <p class="para-to-hide">This paragraph will be hidden when the page loads (using jQuery).</p>
+        </section>
+
+        <!-- Practical 2: Show a hidden element using a button -->
+        <section class="card">
+            <h2>2. Show a hidden element using a button</h2>
+            <p class="hidden-para" style="display: none;">I was hidden. You clicked the button to show me!</p>
+            <button type="button" class="btn btn-primary" id="showHiddenBtn">Show Hidden Element</button>
+        </section>
+
+        <!-- Practical 3: Hide and Show buttons -->
+        <section class="card">
+            <h2>3. Hide and Show buttons using jQuery</h2>
+            <p class="toggle-para">This content can be hidden or shown using the buttons below.</p>
+            <div class="btn-group">
+                <button type="button" class="btn btn-danger" id="hideBtn">Hide</button>
+                <button type="button" class="btn btn-success" id="showBtn">Show</button>
+            </div>
+        </section>
+
+        <!-- Practical 4: ID and class selectors -->
+        <section class="card">
+            <h2>4. ID and Class selectors in jQuery</h2>
+            <p id="main-heading">I am selected by <strong>ID</strong> (#main-heading).</p>
+            <p class="highlight">I have class <strong>highlight</strong>.</p>
+            <p class="highlight">I also have class <strong>highlight</strong>.</p>
+            <p class="highlight">We are all selected by <strong>class</strong> (.highlight).</p>
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" id="styleById">Style by ID</button>
+                <button type="button" class="btn btn-secondary" id="styleByClass">Style by Class</button>
+                <button type="button" class="btn btn-outline" id="resetStyles">Reset</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

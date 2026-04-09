@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Practical Assignments</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #eee;
+      min-height: 100vh;
+    }
+    h1 {
+      text-align: center;
+      color: #e94560;
+      margin-bottom: 2rem;
+    }
+    section {
+      background: rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    h2 {
+      color: #0f3460;
+      background: #e94560;
+      margin: -1.5rem -2rem 1.5rem -2rem;
+      padding: 0.75rem 2rem;
+      border-radius: 12px 12px 0 0;
+      font-size: 1.1rem;
+    }
+    label { display: block; margin-bottom: 0.25rem; color: #aaa; }
+    input, button {
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #444;
+      font-size: 1rem;
+    }
+    input { background: #2d2d2d; color: #fff; margin-bottom: 0.75rem; width: 100%; max-width: 280px; }
+    button {
+      background: #e94560;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      margin-right: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    button:hover { background: #c73e54; }
+    button.secondary { background: #4361ee; }
+    button.secondary:hover { background: #3a56d4; }
+    .output {
+      background: #1a1a2e;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      white-space: pre-wrap;
+      font-family: monospace;
+      font-size: 0.9rem;
+    }
+    .product-list, .filtered-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 0 0;
+    }
+    .product-list li, .filtered-list li {
+      padding: 0.5rem 1rem;
+      background: rgba(0,0,0,0.2);
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .flex-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end; }
+    .flex-row input { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <h1>JavaScript Practical Assignments</h1>
+
+  <!-- Practical 1: Student object -->
+  <section>
+    <h2>1. Student Details (Object)</h2>
+    <p>Object stores student details. Click the button to display them.</p>
+    <button type="button" id="showStudent">Display Student Details</button>
+    <div id="studentOutput" class="output" style="display:none;"></div>
+  </section>
+
+  <!-- Practical 2: Product list -->
+  <section>
+    <h2>2. Product List (Array)</h2>
+    <p>Add products to the list. Each product has name and price.</p>
+    <div class="flex-row">
+      <div>
+        <label for="pName">Product Name</label>
+        <input type="text" id="pName" placeholder="e.g. Laptop">
+      </div>
+      <div>
+        <label for="pPrice">Price (₹)</label>
+        <input type="number" id="pPrice" placeholder="e.g. 45000" min="0" step="0.01">
+      </div>
+      <button type="button" id="addProduct">Add Product</button>
+    </div>
+    <button type="button" id="clearProducts" class="secondary">Clear All</button>
+    <ul id="productList" class="product-list"></ul>
+  </section>
+
+  <!-- Practical 3: Filter by price -->
+  <section>
+    <h2>3. Filter Products by Price</h2>
+    <p>Show only products with price greater than the given value.</p>
+    <div class="flex-row">
+      <div>
+        <label for="minPrice">Minimum Price (₹)</label>
+        <input type="number" id="minPrice" placeholder="e.g. 1000" min="0" step="0.01">
+      </div>
+      <button type="button" id="filterBtn">Filter</button>
+    </div>
+    <div id="filterOutput" class="output" style="margin-top:1rem;"></div>
+    <ul id="filteredList" class="filtered-list"></ul>
+  </section>
+
+  <script>
+    // ----- Practical 1: Student object -----
+    var student = {
+      name: "Priya Sharma",
+      rollNo: 42,
+      grade: "A",
+      course: "Web Designing",
+      semester: 3
+    };
+
+    var studentOutput = document.getElementById("studentOutput");
+    document.getElementById("showStudent").onclick = function() {
+      studentOutput.style.display = "block";
+      studentOutput.textContent =
+        "Name: " + student.name + "\n" +
+        "Roll No: " + student.rollNo + "\n" +
+        "Grade: " + student.grade + "\n" +
+        "Course: " + student.course + "\n" +
+        "Semester: " + student.semester;
+    };
+
+    // ----- Practical 2: Product list (array) -----
+    var productList = [
+      { name: "Laptop", price: 45000 },
+      { name: "Mouse", price: 499 },
+      { name: "Keyboard", price: 1200 },
+      { name: "Monitor", price: 15000 },
+      { name: "USB Cable", price: 199 }
+    ];
+
+    var pNameInput = document.getElementById("pName");
+    var pPriceInput = document.getElementById("pPrice");
+    var listEl = document.getElementById("productList");
+
+    function renderProductList() {
+      listEl.innerHTML = "";
+      productList.forEach(function(p) {
+        var li = document.createElement("li");
+        li.textContent = p.name + " — ₹" + p.price.toFixed(2);
+        listEl.appendChild(li);
+      });
+    }
+
+    document.getElementById("addProduct").onclick = function() {
+      var name = pNameInput.value.trim();
+      var price = parseFloat(pPriceInput.value);
+      if (!name || isNaN(price) || price < 0) {
+        alert("Enter valid product name and price.");
+        return;
+      }
+      productList.push({ name: name, price: price });
+      pNameInput.value = "";
+      pPriceInput.value = "";
+      renderProductList();
+      document.getElementById("filteredList").innerHTML = "";
+      document.getElementById("filterOutput").textContent = "";
+    };
+
+    document.getElementById("clearProducts").onclick = function() {
+      productList = [];
+      renderProductList();
+      document.getElementById("filteredList").innerHTML = "";
+      document.getElementById("filterOutput").textContent = "";
+    };
+
+    renderProductList();
+
+    // ----- Practical 3: Filter by price -----
+    var minPriceInput = document.getElementById("minPrice");
+    var filterOutput = document.getElementById("filterOutput");
+    var filteredListEl = document.getElementById("filteredList");
+
+    document.getElementById("filterBtn").onclick = function() {
+      var minPrice = parseFloat(minPriceInput.value);
+      if (isNaN(minPrice) || minPrice < 0) {
+        filterOutput.textContent = "Enter a valid minimum price.";
+        filteredListEl.innerHTML = "";
+        return;
+      }
+      var filtered = productList.filter(function(p) {
+        return p.price > minPrice;
+      });
+      filterOutput.textContent = "Products with price > ₹" + minPrice + " (" + filtered.length + " found):";
+      filteredListEl.innerHTML = "";
+      if (filtered.length === 0) {
+        var li = document.createElement("li");
+        li.textContent = "No products found.";
+        li.style.opacity = "0.7";
+        filteredListEl.appendChild(li);
+      } else {
+        filtered.forEach(function(p) {
+          var li = document.createElement("li");
+          li.textContent = p.name + " — ₹" + p.price.toFixed(2);
+          filteredListEl.appendChild(li);
+        });
+      }
+    };
+  </script>
+</body>
+</html>

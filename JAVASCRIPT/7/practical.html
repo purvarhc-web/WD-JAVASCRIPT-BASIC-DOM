@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Practical Assignments</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #f5f5f5;
+    }
+    section {
+      background: white;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    h2 {
+      margin-top: 0;
+      color: #333;
+      font-size: 1rem;
+      border-bottom: 2px solid #4a90d9;
+      padding-bottom: 0.5rem;
+    }
+    h1, .demo-heading {
+      margin: 0.5rem 0 1rem;
+      color: #222;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid #4a90d9;
+      background: #4a90d9;
+      color: white;
+      border-radius: 6px;
+    }
+    button:hover {
+      background: #357abd;
+    }
+    input[type="text"] {
+      padding: 0.5rem;
+      font-size: 0.9rem;
+      width: 100%;
+      max-width: 280px;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .highlight {
+      color: #c00;
+      font-weight: bold;
+    }
+    .big-text {
+      font-size: 1.8rem;
+    }
+    .box-style {
+      border: 3px solid #4a90d9;
+      padding: 1rem;
+      background: #e8f4fc;
+    }
+    .box-style.removed {
+      border: 1px solid #ccc;
+      background: #f9f9f9;
+    }
+    .btn-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Practical 1: Change heading text using JavaScript -->
+  <section>
+    <h2>Practical 1: Change heading text using JavaScript</h2>
+    <h1 id="main-heading">Original Heading</h1>
+    <input type="text" id="heading-input" placeholder="Type new heading text">
+    <div class="btn-group">
+      <button type="button" id="btn-change-text">Change heading text</button>
+    </div>
+  </section>
+
+  <!-- Practical 2: Change color of heading on button click -->
+  <section>
+    <h2>Practical 2: Change color of heading on button click</h2>
+    <h1 class="demo-heading" id="color-heading">Click a button to change my color</h1>
+    <div class="btn-group">
+      <button type="button" id="btn-red">Red</button>
+      <button type="button" id="btn-blue">Blue</button>
+      <button type="button" id="btn-green">Green</button>
+    </div>
+  </section>
+
+  <!-- Practical 3: Add and remove CSS class dynamically -->
+  <section>
+    <h2>Practical 3: Add and remove CSS class dynamically</h2>
+    <p id="class-demo" class="box-style">This paragraph has a CSS class. Use the buttons to add or remove the "highlight" and "big-text" classes.</p>
+    <div class="btn-group">
+      <button type="button" id="btn-add-highlight">Add highlight class</button>
+      <button type="button" id="btn-remove-highlight">Remove highlight class</button>
+      <button type="button" id="btn-toggle-big">Toggle big-text class</button>
+    </div>
+  </section>
+
+  <script>
+    // ========== Practical 1: Change heading text ==========
+    var mainHeading = document.getElementById("main-heading");
+    var headingInput = document.getElementById("heading-input");
+    var btnChangeText = document.getElementById("btn-change-text");
+
+    btnChangeText.addEventListener("click", function () {
+      var newText = headingInput.value.trim();
+      if (newText) {
+        mainHeading.textContent = newText;
+      }
+    });
+
+    // ========== Practical 2: Change color on button click ==========
+    var colorHeading = document.getElementById("color-heading");
+    var btnRed = document.getElementById("btn-red");
+    var btnBlue = document.getElementById("btn-blue");
+    var btnGreen = document.getElementById("btn-green");
+
+    btnRed.addEventListener("click", function () {
+      colorHeading.style.color = "red";
+    });
+    btnBlue.addEventListener("click", function () {
+      colorHeading.style.color = "blue";
+    });
+    btnGreen.addEventListener("click", function () {
+      colorHeading.style.color = "green";
+    });
+
+    // ========== Practical 3: Add and remove CSS class dynamically ==========
+    var classDemo = document.getElementById("class-demo");
+    var btnAddHighlight = document.getElementById("btn-add-highlight");
+    var btnRemoveHighlight = document.getElementById("btn-remove-highlight");
+    var btnToggleBig = document.getElementById("btn-toggle-big");
+
+    btnAddHighlight.addEventListener("click", function () {
+      classDemo.classList.add("highlight");
+    });
+    btnRemoveHighlight.addEventListener("click", function () {
+      classDemo.classList.remove("highlight");
+    });
+    btnToggleBig.addEventListener("click", function () {
+      classDemo.classList.toggle("big-text");
+    });
+  </script>
+
+</body>
+</html>

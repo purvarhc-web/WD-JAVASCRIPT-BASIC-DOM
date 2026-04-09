@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Animations</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      padding: 40px;
+    }
+    .container {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      background-color: #f0f0f0;
+      border: 1px solid #ddd;
+    }
+    .box {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      left: 0;
+      top: 60px;
+      background-color: #3498db;
+      animation: moveAndColor 3s ease-in-out infinite;
+    }
+    @keyframes moveAndColor {
+      0% {
+        left: 0;
+        background-color: #3498db;
+      }
+      50% {
+        left: calc(100% - 80px);
+        background-color: #e74c3c;
+      }
+      100% {
+        left: 0;
+        background-color: #3498db;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="box"></div>
+  </div>
+</body>
+</html>

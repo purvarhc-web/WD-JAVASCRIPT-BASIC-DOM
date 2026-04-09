@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 2 - Bill with Tax</title>
+  <link rel="stylesheet" href="assignment-2-style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>Total Bill Amount (including tax)</h1>
+      <p>Calculate bill total using variables</p>
+    </header>
+
+    <main class="content">
+      <section class="card">
+        <h2>Enter bill details</h2>
+        <div class="form-group">
+          <label for="subtotal">Subtotal (amount before tax)</label>
+          <input type="number" id="subtotal" placeholder="e.g. 500" min="0" step="0.01" value="500">
+        </div>
+        <div class="form-group">
+          <label for="taxPct">Tax rate (%)</label>
+          <input type="number" id="taxPct" placeholder="e.g. 18" min="0" max="100" step="0.1" value="18">
+        </div>
+        <button type="button" class="btn" id="calcBtn">Calculate total</button>
+        <div id="billOutput" class="output" style="margin-top: 1rem;"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("calcBtn").addEventListener("click", function () {
+      // Get user input
+      var subtotalInput = document.getElementById("subtotal").value;
+      var taxPctInput = document.getElementById("taxPct").value;
+
+      // Parse and store in variables
+      var subtotal = parseFloat(subtotalInput) || 0;
+      var taxRate = parseFloat(taxPctInput) / 100 || 0;
+
+      // Calculate tax amount and total using variables
+      var taxAmount = subtotal * taxRate;
+      var totalBill = subtotal + taxAmount;
+
+      // Display result
+      var outputEl = document.getElementById("billOutput");
+      outputEl.innerHTML =
+        "<div class='result-line'>Subtotal: ₹" + subtotal.toFixed(2) + "</div>" +
+        "<div class='result-line'>Tax (" + (taxRate * 100) + "%): ₹" + taxAmount.toFixed(2) + "</div>" +
+        "<div class='result-line'>Total bill: ₹" + totalBill.toFixed(2) + "</div>";
+    });
+  </script>
+</body>
+</html>

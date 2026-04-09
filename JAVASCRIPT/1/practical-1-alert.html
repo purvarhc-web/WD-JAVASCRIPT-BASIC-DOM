@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 1 - alert()</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #eee;
+    }
+    .card {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 1rem;
+      background: #0f3460;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { background: #1a4a7a; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Practical 1 – alert()</h1>
+    <p>Click the button to display the message using <code>alert()</code>.</p>
+    <button onclick="showWelcome()">Show Welcome Message</button>
+  </div>
+
+  <script>
+    function showWelcome() {
+      alert("Welcome to My Site");
+    }
+  </script>
+</body>
+</html>

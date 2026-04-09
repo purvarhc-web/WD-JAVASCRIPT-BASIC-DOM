@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 1 - var, let, const</title>
+  <link rel="stylesheet" href="assignment-2-style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>Variables: var, let, and const</h1>
+      <p>Declare variables and display their values</p>
+    </header>
+
+    <main class="content">
+      <section class="card">
+        <h2>Declared values</h2>
+        <div id="output" class="output"></div>
+        <button type="button" class="btn" id="runBtn">Display variable values</button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("runBtn").addEventListener("click", function () {
+      // Declare variables using var, let, and const
+      var messageVar = "I was declared with var (function-scoped)";
+      let scoreLet = 100;
+      const TAX_RATE = 0.18;
+
+      var countVar = 1;
+      let nameLet = "JavaScript";
+      const PI = 3.14159;
+
+      // Display their values on the page
+      var outputEl = document.getElementById("output");
+      outputEl.innerHTML =
+        "<div class='var-box'><strong>var</strong><br>messageVar: " + messageVar + "<br>countVar: " + countVar + "</div>" +
+        "<div class='let-box'><strong>let</strong><br>scoreLet: " + scoreLet + "<br>nameLet: " + nameLet + "</div>" +
+        "<div class='const-box'><strong>const</strong><br>TAX_RATE: " + TAX_RATE + "<br>PI: " + PI + "</div>";
+    });
+  </script>
+</body>
+</html>

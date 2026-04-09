@@ -1,0 +1,259 @@
+// ============================================
+// Variables (colors, font sizes, spacing)
+// ============================================
+$color-primary: #2c3e50;
+$color-secondary: #3498db;
+$color-accent: #e74c3c;
+$color-text: #333333;
+$color-text-light: #7f8c8d;
+$color-bg: #ecf0f1;
+$color-white: #ffffff;
+
+$font-size-base: 16px;
+$font-size-small: 14px;
+$font-size-large: 20px;
+$font-size-hero: 36px;
+$font-size-section: 28px;
+
+$spacing-xs: 8px;
+$spacing-sm: 16px;
+$spacing-md: 24px;
+$spacing-lg: 32px;
+$spacing-xl: 48px;
+
+$font-family-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+$border-radius: 6px;
+$transition-default: 0.3s ease;
+
+// ============================================
+// Mixins
+// ============================================
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin section-padding {
+  padding: $spacing-xl $spacing-md;
+}
+
+@mixin box-shadow($y: 4px, $blur: 12px, $alpha: 0.1) {
+  box-shadow: 0 $y $blur rgba(0, 0, 0, $alpha);
+}
+
+@mixin transition($prop: all) {
+  transition: $prop $transition-default;
+}
+
+// ============================================
+// Base & Layout
+// ============================================
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  color: $color-text;
+  line-height: 1.6;
+  background-color: $color-bg;
+}
+
+// ============================================
+// Header & Navigation (nesting)
+// ============================================
+.header {
+  background-color: $color-primary;
+  padding: $spacing-sm $spacing-md;
+  @include box-shadow(2px, 8px, 0.15);
+
+  .nav {
+    max-width: 960px;
+    margin: 0 auto;
+    @include flex-between;
+
+    .nav__logo {
+      color: $color-white;
+      font-size: $font-size-large;
+      font-weight: bold;
+      text-decoration: none;
+      @include transition(color);
+
+      &:hover {
+        color: $color-secondary;
+      }
+    }
+
+    .nav__menu {
+      list-style: none;
+      display: flex;
+      gap: $spacing-md;
+
+      li a {
+        color: $color-white;
+        text-decoration: none;
+        font-size: $font-size-base;
+        @include transition(color);
+
+        &:hover {
+          color: $color-secondary;
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// Buttons (nesting + variables)
+// ============================================
+.btn {
+  display: inline-block;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $border-radius;
+  font-size: $font-size-base;
+  text-decoration: none;
+  font-weight: 600;
+  @include transition(background-color);
+  @include transition(color);
+
+  &--primary {
+    background-color: $color-secondary;
+    color: $color-white;
+
+    &:hover {
+      background-color: darken($color-secondary, 10%);
+    }
+  }
+
+  &--secondary {
+    background-color: $color-accent;
+    color: $color-white;
+
+    &:hover {
+      background-color: darken($color-accent, 10%);
+    }
+  }
+}
+
+// ============================================
+// Hero Section
+// ============================================
+.hero {
+  @include flex-center;
+  flex-direction: column;
+  min-height: 320px;
+  background: linear-gradient(135deg, $color-primary 0%, darken($color-primary, 5%) 100%);
+  color: $color-white;
+  text-align: center;
+  @include section-padding;
+
+  .hero__title {
+    font-size: $font-size-hero;
+    margin-bottom: $spacing-sm;
+  }
+
+  .hero__subtitle {
+    font-size: $font-size-large;
+    margin-bottom: $spacing-lg;
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+// ============================================
+// Section title
+// ============================================
+.section-title {
+  font-size: $font-size-section;
+  color: $color-primary;
+  margin-bottom: $spacing-md;
+  text-align: center;
+}
+
+// ============================================
+// About Section
+// ============================================
+.about {
+  @include section-padding;
+  max-width: 720px;
+  margin: 0 auto;
+
+  .about__text {
+    font-size: $font-size-base;
+    color: $color-text-light;
+    line-height: 1.8;
+  }
+}
+
+// ============================================
+// Projects Section (nesting + grid)
+// ============================================
+.projects {
+  @include section-padding;
+  background-color: $color-white;
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: $spacing-md;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .project-card {
+    padding: $spacing-md;
+    background-color: $color-bg;
+    border-radius: $border-radius;
+    @include box-shadow(2px, 6px, 0.08);
+    @include transition(box-shadow);
+
+    &:hover {
+      @include box-shadow(4px, 12px, 0.15);
+    }
+
+    h3 {
+      font-size: $font-size-large;
+      color: $color-primary;
+      margin-bottom: $spacing-xs;
+    }
+
+    p {
+      font-size: $font-size-small;
+      color: $color-text-light;
+    }
+  }
+}
+
+// ============================================
+// Contact Section
+// ============================================
+.contact {
+  @include section-padding;
+  text-align: center;
+
+  .contact__text {
+    font-size: $font-size-base;
+    margin-bottom: $spacing-sm;
+    color: $color-text-light;
+  }
+}
+
+// ============================================
+// Footer
+// ============================================
+.footer {
+  background-color: $color-primary;
+  color: $color-white;
+  text-align: center;
+  padding: $spacing-md;
+  font-size: $font-size-small;
+}

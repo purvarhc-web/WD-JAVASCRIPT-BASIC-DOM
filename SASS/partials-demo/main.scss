@@ -1,0 +1,16 @@
+// Main stylesheet – imports partials for typography, layout, and colors
+
+@import 'colors';
+@import 'typography';
+@import 'layout';
+
+// Optional: use variables from partials in this file
+body {
+  color: $color-text;
+  background-color: $color-bg;
+}
+
+.page-title {
+  color: $color-primary;
+  margin-bottom: $spacing-md;
+}

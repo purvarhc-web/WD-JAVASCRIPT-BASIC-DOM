@@ -1,0 +1,112 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Calibri;}}
+\fs24
+\b CSS Basics Notes\b0\par
+\par
+\b 1) Difference Between Inline, Internal, and External CSS\b0\par
+\par
+\b Inline CSS\b0\par
+- Applied directly to an HTML element using the style attribute.\par
+- Affects only that specific element.\par
+- Highest priority among normal CSS sources, but not ideal for large projects.\par
+- Example: <h1 style=""color: red;"">Hello</h1>\par
+\par
+\b Internal CSS\b0\par
+- Written inside a <style> tag in the <head> section of one HTML page.\par
+- Applies to that page only.\par
+- Useful for single-page styling or small demos.\par
+\par
+\b External CSS\b0\par
+- Written in a separate .css file and linked using <link>.\par
+- Can style multiple pages from one file.\par
+- Best for maintainability, reuse, and clean code structure.\par
+\par
+\b Quick Comparison\b0\par
+- Scope: Inline (one element), Internal (one page), External (multiple pages).\par
+- Reusability: Inline low, Internal medium, External high.\par
+- Maintainability: Inline poor, Internal moderate, External best.\par
+\par
+\b 2) CSS Selectors and Types\b0\par
+\par
+A CSS selector targets HTML elements so styles can be applied.\par
+\par
+\b Common Types of Selectors\b0\par
+\b Element selector\b0\par
+- Selects all elements of a tag name.\par
+- Example: p { color: blue; }\par
+\par
+\b Class selector\b0\par
+- Starts with a dot (.). Selects elements with a specific class.\par
+- Example: .btn { padding: 10px; }\par
+\par
+\b ID selector\b0\par
+- Starts with #. Selects one unique element with that id.\par
+- Example: #header { background: black; }\par
+\par
+\b Universal selector\b0\par
+- Uses * to select all elements.\par
+- Example: * { margin: 0; }\par
+\par
+\b Grouping selector\b0\par
+- Applies same style to multiple selectors separated by commas.\par
+- Example: h1, h2, h3 { font-family: Arial; }\par
+\par
+\b Descendant selector\b0\par
+- Selects elements inside another element.\par
+- Example: nav a { text-decoration: none; }\par
+\par
+\b Child selector\b0\par
+- Selects direct children only (using >).\par
+- Example: ul > li { list-style: square; }\par
+\par
+\b Adjacent sibling selector\b0\par
+- Selects immediate next sibling (using +).\par
+- Example: h1 + p { margin-top: 0; }\par
+\par
+\b General sibling selector\b0\par
+- Selects all following siblings (using ~).\par
+- Example: h1 ~ p { color: gray; }\par
+\par
+\b Attribute selector\b0\par
+- Selects by attribute/value.\par
+- Example: input[type=""text""] { border: 1px solid #ccc; }\par
+\par
+\b Pseudo-class selector\b0\par
+- Selects element in a specific state.\par
+- Example: a:hover { color: orange; }\par
+\par
+\b Pseudo-element selector\b0\par
+- Styles a specific part of an element.\par
+- Example: p::first-letter { font-size: 200%; }\par
+\par
+\b 3) CSS Box Model and Components\b0\par
+\par
+Every HTML element is treated as a rectangular box in CSS. The box model controls spacing, size, and layout.\par
+\par
+\b Components (inside to outside):\b0\par
+\b Content\b0\par
+- The actual text/image area. Width and height usually apply here by default.\par
+\par
+\b Padding\b0\par
+- Space between content and border.\par
+- Increases visible size of the element.\par
+\par
+\b Border\b0\par
+- Line around padding/content.\par
+- Has width, style, and color (for example: 1px solid black).\par
+\par
+\b Margin\b0\par
+- Space outside the border that separates elements from each other.\par
+- Transparent area; does not carry background color.\par
+\par
+\b Total Size Calculation (default box model)\b0\par
+Total width = content width + left/right padding + left/right border + left/right margin\par
+Total height = content height + top/bottom padding + top/bottom border + top/bottom margin\par
+\par
+\b box-sizing\b0\par
+- content-box (default): width/height include only content.\par
+- border-box: width/height include content + padding + border, which makes layouts easier to manage.\par
+\par
+\b Conclusion\b0\par
+Use external CSS for most real projects, choose selectors carefully for precise targeting, and understand the box model to build clean and predictable layouts.\par
+}

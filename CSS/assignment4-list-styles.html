@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom List Styles</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Georgia, serif;
+      background-color: #fff;
+      padding: 40px;
+    }
+    h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: #2c3e50;
+    }
+    ul {
+      list-style-type: none;
+      margin-bottom: 32px;
+    }
+    ul li {
+      font-size: 16px;
+      color: #1a5276;
+      font-style: italic;
+      padding-left: 28px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    ul li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      color: #e74c3c;
+      font-size: 14px;
+      font-style: normal;
+    }
+    ol {
+      list-style-type: none;
+      counter-reset: item;
+    }
+    ol li {
+      font-size: 16px;
+      color: #145a32;
+      font-weight: 600;
+      padding-left: 32px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    ol li::before {
+      counter-increment: item;
+      content: counter(item) ".";
+      position: absolute;
+      left: 0;
+      color: #d35400;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Unordered List</h2>
+  <ul>
+    <li>First unordered item</li>
+    <li>Second unordered item</li>
+    <li>Third unordered item</li>
+  </ul>
+
+  <h2>Ordered List</h2>
+  <ol>
+    <li>First ordered step</li>
+    <li>Second ordered step</li>
+    <li>Third ordered step</li>
+  </ol>
+</body>
+</html>

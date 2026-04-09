@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pseudo-classes & Pseudo-elements</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    h1, h2 {
+      font-size: 22px;
+      margin-bottom: 16px;
+      position: relative;
+      padding-left: 24px;
+    }
+    h1::before,
+    h2::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      color: #3498db;
+      font-size: 18px;
+    }
+    .links {
+      margin-bottom: 24px;
+    }
+    .links a {
+      display: inline-block;
+      margin-right: 16px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #2980b9;
+      text-decoration: none;
+    }
+    .links a:visited {
+      color: #8e44ad;
+    }
+    .links a:hover {
+      color: #e74c3c;
+      text-decoration: underline;
+    }
+    .links a:active {
+      color: #27ae60;
+    }
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #333;
+    }
+    p::first-line {
+      font-weight: 700;
+      font-size: 18px;
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+  <h1>Pseudo-classes and Pseudo-elements</h1>
+  <h2>Links</h2>
+  <div class="links">
+    <a href="#">First link</a>
+    <a href="#">Second link</a>
+    <a href="#">Third link</a>
+  </div>
+  <h2>Paragraph</h2>
+  <p>This is the first line of the paragraph. Only this line is styled with the ::first-line pseudo-element—bold and larger. The rest of the paragraph keeps the normal font weight and size. You can use pseudo-classes for link states and pseudo-elements for decorative or typographic effects.</p>
+</body>
+</html>

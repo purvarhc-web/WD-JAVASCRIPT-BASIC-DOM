@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flexbox Layout</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: calc(100vh - 48px);
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    header {
+      width: 100%;
+      padding: 28px 32px;
+      background-color: #3498db;
+      color: #fff;
+      text-align: center;
+    }
+    header h1 { font-size: 22px; }
+    header p { margin-top: 12px; font-size: 14px; line-height: 1.5; }
+    main {
+      width: 100%;
+      padding: 32px 40px;
+      background-color: #ecf0f1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    main .content { max-width: 480px; text-align: left; }
+    main h2 { font-size: 18px; margin-bottom: 16px; }
+    main p { font-size: 14px; line-height: 1.6; margin-bottom: 12px; }
+    main p:last-child { margin-bottom: 0; }
+    footer {
+      width: 100%;
+      padding: 24px 32px;
+      background-color: #2c3e50;
+      color: #fff;
+      text-align: center;
+      font-size: 14px;
+    }
+    footer p { margin: 0; }
+    footer p + p { margin-top: 10px; font-size: 12px; }
+    @media (min-width: 769px) {
+      .container {
+        flex-direction: row;
+        align-items: stretch;
+        justify-content: center;
+        gap: 20px;
+        max-width: none;
+      }
+      header, main, footer {
+        flex: 1;
+        max-width: 320px;
+      }
+      main .content { max-width: none; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Header</h1>
+      <p>Welcome to the site. Navigation and branding go here.</p>
+    </header>
+    <main>
+      <div class="content">
+        <h2>Main Content</h2>
+        <p>This layout uses Flexbox. By default the sections are in a column and centered. On screens wider than 768px they switch to a row layout.</p>
+      </div>
+    </main>
+    <footer>
+      <p>Footer</p>
+      <p>&copy; 2025 Flexbox Layout. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>

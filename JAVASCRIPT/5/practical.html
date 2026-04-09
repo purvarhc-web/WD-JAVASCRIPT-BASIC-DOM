@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Functions - Practical Assignments</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #2d1b4e 0%, #1e3a5f 50%, #0d2137 100%);
+      color: #f0f0f0;
+      min-height: 100vh;
+      padding: 2rem;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.75rem;
+      margin-bottom: 2rem;
+      color: #ff9f43;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 159, 67, 0.25);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+    .card h2 {
+      color: #ff9f43;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: #b8c5d0;
+      font-size: 0.9rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid rgba(255, 159, 67, 0.3);
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.25);
+      color: #fff;
+      font-size: 1rem;
+    }
+    input::placeholder {
+      color: #8899aa;
+    }
+    button {
+      background: linear-gradient(135deg, #ff9f43, #ee5a24);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.25rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 0.25rem;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .result {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 6px;
+      border-left: 4px solid #ff9f43;
+      font-weight: 500;
+      color: #7fdbff;
+    }
+    .result.empty {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>JavaScript Functions — Practical Assignments</h1>
+
+    <!-- 1. Add two numbers -->
+    <div class="card">
+      <h2>1. Add Two Numbers</h2>
+      <label for="num1">First number</label>
+      <input type="number" id="num1" placeholder="e.g. 10" step="any">
+      <label for="num2">Second number</label>
+      <input type="number" id="num2" placeholder="e.g. 20" step="any">
+      <button type="button" onclick="runAdd()">Add</button>
+      <div id="addResult" class="result empty"></div>
+    </div>
+
+    <!-- 2. calculateDiscount (eCommerce) -->
+    <div class="card">
+      <h2>2. Calculate Discount (eCommerce)</h2>
+      <label for="price">Price (₹)</label>
+      <input type="number" id="price" placeholder="e.g. 1000" min="0" step="0.01">
+      <label for="discountPercent">Discount (%)</label>
+      <input type="number" id="discountPercent" placeholder="e.g. 15" min="0" max="100" step="0.5">
+      <button type="button" onclick="runDiscount()">Calculate</button>
+      <div id="discountResult" class="result empty"></div>
+    </div>
+
+    <!-- 3. Default parameters -->
+    <div class="card">
+      <h2>3. Default Parameters</h2>
+      <p style="margin-bottom: 0.75rem; color: #b8c5d0; font-size: 0.9rem;">
+        greet(name, greeting) — leave blank to use defaults: name = "Guest", greeting = "Hello".
+      </p>
+      <label for="userName">Name (optional)</label>
+      <input type="text" id="userName" placeholder="Leave empty for 'Guest'">
+      <label for="userGreeting">Greeting (optional)</label>
+      <input type="text" id="userGreeting" placeholder="Leave empty for 'Hello'">
+      <button type="button" onclick="runGreet()">Greet</button>
+      <div id="greetResult" class="result empty"></div>
+    </div>
+  </div>
+
+  <script>
+    // ========== 1. Function to add two numbers ==========
+    function addNumbers(a, b) {
+      return Number(a) + Number(b);
+    }
+
+    function runAdd() {
+      var num1 = document.getElementById("num1").value;
+      var num2 = document.getElementById("num2").value;
+      var el = document.getElementById("addResult");
+      if (num1 === "" || num2 === "") {
+        el.textContent = "Please enter both numbers.";
+        el.classList.remove("empty");
+        return;
+      }
+      var sum = addNumbers(num1, num2);
+      el.textContent = "Sum: " + sum;
+      el.classList.remove("empty");
+    }
+
+    // ========== 2. calculateDiscount for eCommerce ==========
+    function calculateDiscount(price, discountPercent) {
+      price = Number(price);
+      discountPercent = Number(discountPercent);
+      if (isNaN(price) || price < 0) return null;
+      if (isNaN(discountPercent) || discountPercent < 0) discountPercent = 0;
+      if (discountPercent > 100) discountPercent = 100;
+      var discountAmount = (price * discountPercent) / 100;
+      var finalPrice = price - discountAmount;
+      return {
+        originalPrice: price,
+        discountPercent: discountPercent,
+        discountAmount: discountAmount,
+        finalPrice: finalPrice
+      };
+    }
+
+    function runDiscount() {
+      var price = document.getElementById("price").value;
+      var discountPercent = document.getElementById("discountPercent").value;
+      var el = document.getElementById("discountResult");
+      if (price === "" || isNaN(Number(price))) {
+        el.textContent = "Please enter a valid price.";
+        el.classList.remove("empty");
+        return;
+      }
+      var result = calculateDiscount(price, discountPercent || 0);
+      if (result === null) {
+        el.textContent = "Invalid input.";
+      } else {
+        el.innerHTML = "Original: ₹" + result.originalPrice.toFixed(2) +
+          " | Discount: " + result.discountPercent + "% (₹" + result.discountAmount.toFixed(2) + ")" +
+          " → <strong>Final: ₹" + result.finalPrice.toFixed(2) + "</strong>";
+      }
+      el.classList.remove("empty");
+    }
+
+    // ========== 3. Default parameters (ES6: name = "Guest", greeting = "Hello") ==========
+    function greet(name, greeting) {
+      name = (name === undefined || name === "") ? "Guest" : name;
+      greeting = (greeting === undefined || greeting === "") ? "Hello" : greeting;
+      return greeting + ", " + name + "!";
+    }
+    // Alternative with ES6 default parameters: function greet(name = "Guest", greeting = "Hello") { return greeting + ", " + name + "!"; }
+
+    function runGreet() {
+      var userName = document.getElementById("userName").value.trim();
+      var userGreeting = document.getElementById("userGreeting").value.trim();
+      var el = document.getElementById("greetResult");
+      var msg = greet(userName || undefined, userGreeting || undefined);
+      el.textContent = msg;
+      el.classList.remove("empty");
+    }
+  </script>
+</body>
+</html>

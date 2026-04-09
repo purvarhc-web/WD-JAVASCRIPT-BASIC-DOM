@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing - Tailwind</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc',
+              400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1',
+              800: '#075985', 900: '#0c4a6e',
+            }
+          },
+          spacing: {
+            '15': '3.75rem', '18': '4.5rem', '22': '5.5rem', '30': '7.5rem',
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer components {
+      .card { @apply bg-white rounded-xl shadow-md border border-slate-200 p-6 sm:p-8; }
+      .btn { @apply inline-block font-semibold rounded-lg px-6 py-3 text-center transition-colors; }
+      .btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <header class="bg-white shadow py-4">
+    <nav class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+      <a href="#" class="text-xl font-bold text-slate-900">YourBrand</a>
+      <ul class="flex gap-4 text-sm font-medium">
+        <li><a href="#pricing" class="hover:text-brand-600">Pricing</a></li>
+        <li><a href="#contact" class="hover:text-brand-600">Contact</a></li>
+        <li><a href="login.html" class="hover:text-brand-600">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="max-w-6xl mx-auto px-4 py-12 sm:py-16 text-center">
+      <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Simple pricing</h1>
+      <p class="text-slate-600 max-w-xl mx-auto mb-8">Choose a plan below. Built with HTML, CSS and Tailwind.</p>
+    </section>
+
+    <section id="pricing" class="max-w-6xl mx-auto px-4 pb-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="card flex flex-col">
+          <h3 class="text-lg font-bold text-slate-900 mb-1">Starter</h3>
+          <p class="text-sm text-slate-500 mb-4">For small projects</p>
+          <p class="mb-4"><span class="text-3xl font-bold text-slate-900">$9</span><span class="text-sm text-slate-500">/month</span></p>
+          <ul class="space-y-2 mb-6 flex-1 text-sm text-slate-600">
+            <li>5 projects</li>
+            <li>1 GB storage</li>
+            <li>Email support</li>
+          </ul>
+          <button class="btn w-full border-2 border-slate-200 text-slate-900 hover:border-brand-500 hover:bg-brand-50">Get started</button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-brand-600 rounded-xl shadow-lg border-2 border-brand-600 p-6 flex flex-col text-white">
+          <h3 class="text-lg font-bold mb-1">Pro</h3>
+          <p class="text-sm text-brand-200 mb-4">For teams</p>
+          <p class="mb-4"><span class="text-3xl font-bold">$29</span><span class="text-sm text-brand-200">/month</span></p>
+          <ul class="space-y-2 mb-6 flex-1 text-sm text-brand-100">
+            <li>Unlimited projects</li>
+            <li>20 GB storage</li>
+            <li>Priority support</li>
+          </ul>
+          <button class="btn w-full bg-white text-brand-600 hover:bg-brand-50">Get started</button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card flex flex-col">
+          <h3 class="text-lg font-bold text-slate-900 mb-1">Enterprise</h3>
+          <p class="text-sm text-slate-500 mb-4">For large teams</p>
+          <p class="mb-4"><span class="text-3xl font-bold text-slate-900">$99</span><span class="text-sm text-slate-500">/month</span></p>
+          <ul class="space-y-2 mb-6 flex-1 text-sm text-slate-600">
+            <li>Unlimited everything</li>
+            <li>100 GB storage</li>
+            <li>24/7 support</li>
+          </ul>
+          <button class="btn-primary w-full bg-slate-900 hover:bg-slate-800">Contact sales</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="max-w-6xl mx-auto px-4 py-16">
+      <h2 class="text-2xl font-bold text-slate-900 text-center mb-6">Contact us</h2>
+      <div class="bg-white rounded-xl shadow border border-slate-200 p-8 max-w-md mx-auto text-center">
+        <p class="text-slate-600 mb-4">Get in touch for questions or support.</p>
+        <p class="text-sm text-slate-500">Email: <a href="mailto:hello@yourbrand.com" class="text-brand-600 hover:underline">hello@yourbrand.com</a></p>
+        <p class="text-sm text-slate-500 mt-2">Phone: <a href="tel:+1234567890" class="text-indigo-600 hover:underline">+1 234 567 890</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 py-8">
+    <div class="max-w-6xl mx-auto px-4 text-center text-sm">© 2025 YourBrand. HTML, CSS, Tailwind.</div>
+  </footer>
+</body>
+</html>

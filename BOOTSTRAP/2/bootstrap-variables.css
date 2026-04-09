@@ -1,0 +1,43 @@
+/*
+ * Bootstrap customization via CSS variables (pixel units where applicable)
+ * Load after bootstrap.min.css to override primary colors and button styles
+ */
+:root {
+    /* Primary color override - teal theme */
+    --bs-primary: #0a7ea4;
+    --bs-primary-rgb: 10, 126, 164;
+
+    /* Secondary - darker accent */
+    --bs-secondary: #5c6b73;
+    --bs-secondary-rgb: 92, 107, 115;
+
+    /* Button style overrides (Bootstrap variables) */
+    --bs-btn-border-width: 2px;
+    --bs-btn-padding-x: 20px;
+    --bs-btn-padding-y: 10px;
+    --bs-btn-font-size: 15px;
+
+    /* Link color to match primary */
+    --bs-link-color: var(--bs-primary);
+    --bs-link-hover-color: #084c61;
+}
+
+/* Button border-radius in pixels */
+.btn {
+    border-radius: 8px !important;
+    padding: 10px 20px !important;
+    font-size: 15px !important;
+    border-width: 2px !important;
+}
+
+.btn-sm {
+    padding: 6px 14px !important;
+    font-size: 14px !important;
+    border-radius: 6px !important;
+}
+
+.btn-lg {
+    padding: 12px 24px !important;
+    font-size: 16px !important;
+    border-radius: 8px !important;
+}

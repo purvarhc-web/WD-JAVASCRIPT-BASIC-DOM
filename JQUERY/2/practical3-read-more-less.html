@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 3: Read More / Read Less</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #2d1b4e 0%, #1b1b2f 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 2rem;
+      color: #e0e0e0;
+    }
+    h1 {
+      text-align: center;
+      color: #f39c12;
+      margin-bottom: 2rem;
+    }
+    .card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .card h2 {
+      color: #f39c12;
+      margin-top: 0;
+      font-size: 1.35rem;
+    }
+    .short-text {
+      line-height: 1.6;
+    }
+    .more-text {
+      line-height: 1.6;
+      overflow: hidden;
+      display: none;
+    }
+    .read-more-less {
+      color: #f39c12;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 0.5rem;
+      display: inline-block;
+      user-select: none;
+    }
+    .read-more-less:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>Practical 3: Expanding Read More / Read Less</h1>
+  <div class="card">
+    <h2>Article Title</h2>
+    <p class="short-text">
+      This is the visible preview. jQuery effects make the page more interactive.
+    </p>
+    <div class="more-text" id="moreText">
+      <p>
+        This extra content is hidden by default. When you click "Read More", it expands smoothly
+        using jQuery's <strong>.slideDown()</strong>. Clicking "Read Less" collapses it with
+        <strong>.slideUp()</strong>. This pattern is common in blogs and news sites to keep
+        the layout clean while allowing users to expand when interested.
+      </p>
+      <p>
+        You can customize the duration and easing of the animation. The toggle state is
+        maintained with a simple variable or class on the trigger link.
+      </p>
+    </div>
+    <span class="read-more-less" id="readMoreLess">Read More</span>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(document).ready(function() {
+      var isExpanded = false;
+      var $moreText = $("#moreText");
+      var $link = $("#readMoreLess");
+
+      $link.on("click", function() {
+        if (isExpanded) {
+          $moreText.slideUp(400, function() {
+            $link.text("Read More");
+          });
+          isExpanded = false;
+        } else {
+          $moreText.slideDown(400, function() {
+            $link.text("Read Less");
+          });
+          isExpanded = true;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

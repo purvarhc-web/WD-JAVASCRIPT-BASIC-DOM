@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Webpage</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #333;
+      background-color: #e8eef2;
+    }
+    header {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: #fff;
+      padding: 32px 40px;
+      text-align: center;
+      border-bottom: 4px solid #1a252f;
+    }
+    header h1 { font-size: 26px; font-weight: 700; }
+    header p { margin-top: 8px; font-size: 15px; opacity: 0.9; }
+    main {
+      padding: 40px 32px;
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: #fff;
+      border: 1px solid #bdc3c7;
+      border-radius: 8px;
+      margin-top: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    main h2 {
+      font-size: 20px;
+      margin: 28px 0 12px;
+      color: #2c3e50;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #3498db;
+    }
+    main h2:first-of-type { margin-top: 0; }
+    main h3 { font-size: 18px; margin: 24px 0 10px; color: #34495e; }
+    main p { margin-bottom: 16px; padding: 0 4px; }
+    main ul {
+      margin: 16px 0 16px 28px;
+      padding: 16px 20px;
+      background-color: #f8f9fa;
+      border-left: 4px solid #3498db;
+      border-radius: 0 6px 6px 0;
+    }
+    main li { margin-bottom: 10px; }
+    main img {
+      width: 400px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 16px 0;
+      border: 3px solid #bdc3c7;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    footer {
+      background: #34495e;
+      color: #ecf0f1;
+      padding: 24px 32px;
+      margin-top: 0;
+      text-align: center;
+      border-top: 4px solid #2c3e50;
+    }
+    footer p { margin: 0; font-size: 14px; }
+    @media (max-width: 767px) {
+      body { font-size: 14px; }
+      header { padding: 20px 16px; }
+      header h1 { font-size: 20px; }
+      header p { font-size: 13px; }
+      header p.mobile-hide { display: none; }
+      main {
+        padding: 24px 16px;
+        margin: 16px 12px;
+        border-radius: 6px;
+      }
+      main h2 { font-size: 18px; margin: 20px 0 10px; }
+      main h3 { font-size: 16px; margin: 18px 0 8px; }
+      main ul { margin: 12px 0 12px 16px; padding: 12px 16px; }
+      main img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+      footer { padding: 16px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome to My Website</h1>
+    <p class="mobile-hide">A simple page with header, main content, and footer.</p>
+  </header>
+
+  <main>
+    <h2>About This Page</h2>
+    <p>This is a basic HTML webpage built for a practical assignment. It includes a header section at the top, main content in the middle, and a footer at the bottom.</p>
+
+    <h2>What You Will Find Here</h2>
+    <p>Below is a short list of elements included in this page, followed by a sample image.</p>
+    <ul>
+      <li>Multiple headings (H1, H2, H3)</li>
+      <li>Several paragraphs of text</li>
+      <li>An unordered list</li>
+      <li>An image</li>
+    </ul>
+
+    <h3>Sample Image</h3>
+    <p>Here is an image to complete the requirements of the assignment.</p>
+    <img src="https://picsum.photos/400/300" alt="Sample landscape or nature image for the webpage">
+
+    <p>Thank you for visiting. You can use the footer to find more information or links.</p>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Basic Webpage. Practical Assignment — Header, Main, and Footer.</p>
+  </footer>
+</body>
+</html>

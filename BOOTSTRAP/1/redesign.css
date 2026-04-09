@@ -1,0 +1,45 @@
+/* Bootstrap Redesign - Custom styles (pixel units) */
+body {
+    font-size: 16px;
+}
+
+.header-bg {
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    min-height: 120px;
+}
+
+.footer-bg {
+    background: #2c3e50;
+    min-height: 80px;
+}
+
+.main-content {
+    min-height: 400px;
+    padding: 24px 0;
+}
+
+.form-section {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.btn-custom {
+    padding: 10px 24px;
+    font-size: 16px;
+}
+
+.header-bg h1 {
+    font-size: 28px;
+}
+
+.header-bg .opacity-75 {
+    font-size: 14px;
+}
+
+.main-content .bg-white {
+    min-height: 320px;
+}
+
+.footer-bg span {
+    font-size: 14px;
+}

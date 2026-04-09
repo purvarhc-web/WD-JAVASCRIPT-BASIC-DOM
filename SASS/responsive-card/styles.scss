@@ -1,0 +1,96 @@
+// Responsive card component – mixin adjusts layout by screen size (pixels only)
+
+$color-card-bg: #ffffff;
+$color-card-border: #e0e0e0;
+$color-text: #333333;
+$color-text-muted: #666666;
+$spacing-card: 20px;
+$border-radius: 8px;
+$shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+// Breakpoints in pixels
+$breakpoint-mobile: 480px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+
+// Mixin: responsive card – layout changes by screen size
+@mixin responsive-card($mobile-cols: 1, $tablet-cols: 2, $desktop-cols: 3) {
+  .card {
+    background: $color-card-bg;
+    border: 1px solid $color-card-border;
+    border-radius: $border-radius;
+    padding: $spacing-card;
+    box-shadow: $shadow;
+    transition: box-shadow 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .card__image {
+      width: 100%;
+      height: 160px;
+      background: #ecf0f1;
+      border-radius: 4px;
+      margin-bottom: $spacing-card;
+    }
+
+    .card__title {
+      font-size: 18px;
+      color: $color-text;
+      margin-bottom: 8px;
+    }
+
+    .card__text {
+      font-size: 14px;
+      color: $color-text-muted;
+      line-height: 1.5;
+    }
+  }
+
+  // Container uses grid; columns change at breakpoints (pixels)
+  .card-grid {
+    display: grid;
+    gap: 20px;
+    padding: 24px;
+
+    @media (max-width: $breakpoint-mobile) {
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: $breakpoint-mobile + 1px) and (max-width: $breakpoint-tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: $breakpoint-tablet + 1px) and (max-width: $breakpoint-desktop) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: $breakpoint-desktop + 1px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+// Apply the mixin
+@include responsive-card(1, 2, 3);
+
+// Base reset for demo page
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.page-title {
+  text-align: center;
+  padding: 24px;
+  font-size: 24px;
+  color: #2c3e50;
+}

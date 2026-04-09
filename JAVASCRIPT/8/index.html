@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Events - Practical Assignments</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      min-height: 100vh;
+      color: #eee;
+      padding: 2rem;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #e94560;
+      font-size: 1.8rem;
+    }
+    .section {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .section h2 {
+      font-size: 1.1rem;
+      color: #0f3460;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e94560;
+    }
+    button {
+      background: #e94560;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.1s;
+    }
+    button:hover {
+      background: #c73e54;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 320px;
+    }
+    input[type="text"],
+    input[type="email"] {
+      padding: 0.6rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #eee;
+      font-size: 1rem;
+    }
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+    input:focus {
+      outline: none;
+      border-color: #e94560;
+    }
+    .add-listener-demo {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .add-listener-demo button {
+      background: #0f3460;
+    }
+    .add-listener-demo button:hover {
+      background: #1a4a7a;
+    }
+    .message {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: #a0a0a0;
+    }
+  </style>
+</head>
+<body>
+  <h1>JavaScript Events - Practical Assignments</h1>
+
+  <!-- Practical 1: Alert on button click -->
+  <section class="section">
+    <h2>1. Alert on button click</h2>
+    <p class="message">Click the button to see an alert (handled with addEventListener).</p>
+    <button type="button" id="alertBtn">Click me</button>
+  </section>
+
+  <!-- Practical 2: Alert on form submission -->
+  <section class="section">
+    <h2>2. Alert on form submission</h2>
+    <p class="message">Submit the form to see an alert. Default submit is prevented so the page does not reload.</p>
+    <form id="demoForm">
+      <input type="text" name="name" placeholder="Your name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <button type="submit">Submit form</button>
+    </form>
+  </section>
+
+  <!-- Practical 3: addEventListener() for handling events -->
+  <section class="section">
+    <h2>3. addEventListener() for handling events</h2>
+    <p class="message">These buttons use addEventListener for click, mouseenter, and mouseleave.</p>
+    <div class="add-listener-demo">
+      <button type="button" id="listenerBtn">Hover &amp; click me</button>
+      <span id="listenerStatus"></span>
+    </div>
+  </section>
+
+  <script>
+    // ========== Practical 1: Display an alert on button click ==========
+    const alertBtn = document.getElementById('alertBtn');
+    alertBtn.addEventListener('click', function () {
+      alert('Button was clicked!');
+    });
+
+    // ========== Practical 2: Show an alert on form submission ==========
+    const demoForm = document.getElementById('demoForm');
+    demoForm.addEventListener('submit', function (event) {
+      event.preventDefault(); // Prevent default form submit (page reload)
+      alert('Form was submitted!');
+      // Optional: reset form
+      demoForm.reset();
+    });
+
+    // ========== Practical 3: addEventListener() for multiple events ==========
+    const listenerBtn = document.getElementById('listenerBtn');
+    const listenerStatus = document.getElementById('listenerStatus');
+
+    listenerBtn.addEventListener('click', function () {
+      listenerStatus.textContent = 'Clicked!';
+      listenerStatus.style.color = '#e94560';
+    });
+    listenerBtn.addEventListener('mouseenter', function () {
+      listenerStatus.textContent = 'Mouse entered';
+      listenerStatus.style.color = '#4ecca3';
+    });
+    listenerBtn.addEventListener('mouseleave', function () {
+      listenerStatus.textContent = 'Mouse left';
+      listenerStatus.style.color = '#a0a0a0';
+    });
+  </script>
+</body>
+</html>

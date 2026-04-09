@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Sass Assignment</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <a href="#" class="nav__logo">My Portfolio</a>
+      <ul class="nav__menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <h1 class="hero__title">Welcome to My Portfolio</h1>
+      <p class="hero__subtitle">Web Designer & Developer</p>
+      <a href="#projects" class="btn btn--primary">View Projects</a>
+    </section>
+
+    <section id="about" class="about">
+      <h2 class="section-title">About Me</h2>
+      <p class="about__text">
+        I create clean, responsive websites using HTML, CSS, and Sass.
+        This page is styled with Sass variables, nesting, and mixins.
+      </p>
+    </section>
+
+    <section id="projects" class="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <h3>Project One</h3>
+          <p>A sample project description.</p>
+        </article>
+        <article class="project-card">
+          <h3>Project Two</h3>
+          <p>Another project using Sass.</p>
+        </article>
+        <article class="project-card">
+          <h3>Project Three</h3>
+          <p>Responsive design with mixins.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="contact__text">Email: hello@example.com</p>
+      <a href="mailto:hello@example.com" class="btn btn--secondary">Get in Touch</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Portfolio. Styled with Sass.</p>
+  </footer>
+</body>
+</html>

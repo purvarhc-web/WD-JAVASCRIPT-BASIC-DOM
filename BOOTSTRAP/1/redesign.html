@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Redesign - Responsive Layout</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="redesign.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header - Responsive Grid -->
+    <header class="header-bg text-white py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-12 col-md-6">
+                    <h1 class="mb-0">Bootstrap Redesign</h1>
+                    <p class="mb-0 opacity-75">Responsive grid layout</p>
+                </div>
+                <div class="col-12 col-md-6 text-md-end mt-3 mt-md-0">
+                    <button type="button" class="btn btn-light btn-custom me-2">Home</button>
+                    <button type="button" class="btn btn-outline-light btn-custom">Contact</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content - Responsive Grid -->
+    <main class="main-content bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-lg-8 mb-4 mb-lg-0">
+                    <div class="bg-white rounded shadow-sm p-4">
+                        <h2 class="h4 mb-3">Main Content Area</h2>
+                        <p>This layout uses Bootstrap's responsive grid. Resize the window to see columns stack on smaller screens. The header, main content, and footer are built with <code>.container</code> and <code>.row</code> / <code>.col-*</code> classes.</p>
+                        <div class="mt-3">
+                            <button type="button" class="btn btn-primary btn-custom me-2">Primary</button>
+                            <button type="button" class="btn btn-secondary btn-custom me-2">Secondary</button>
+                            <button type="button" class="btn btn-success btn-custom me-2">Success</button>
+                            <button type="button" class="btn btn-danger btn-custom">Danger</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <div class="bg-white rounded shadow-sm p-4">
+                        <h2 class="h5 mb-3">Styled Form</h2>
+                        <form class="form-section">
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email address</label>
+                                <input type="email" class="form-control form-control-lg" id="email" placeholder="name@example.com">
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control form-control-lg" id="password" placeholder="Password">
+                            </div>
+                            <div class="mb-3">
+                                <label for="select" class="form-label">Select option</label>
+                                <select class="form-select form-select-lg" id="select">
+                                    <option>Choose...</option>
+                                    <option>Option 1</option>
+                                    <option>Option 2</option>
+                                </select>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="check">
+                                <label class="form-check-label" for="check">Remember me</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-custom w-100">Submit</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer - Responsive Grid -->
+    <footer class="footer-bg text-white py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-12 col-md-6 text-center text-md-start">
+                    <span>&copy; 2025 Bootstrap Redesign. All rights reserved.</span>
+                </div>
+                <div class="col-12 col-md-6 text-center text-md-end mt-2 mt-md-0">
+                    <button type="button" class="btn btn-outline-light btn-sm me-2">Privacy</button>
+                    <button type="button" class="btn btn-outline-light btn-sm">Terms</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Variables - Theme</title>
+  <style>
+    :root {
+      --primary-color: #3498db;
+      --secondary-color: #2c3e50;
+      --text-color: #333333;
+      --text-light: #ffffff;
+    }
+    /* Try a different theme by changing the values above, e.g.:
+       --primary-color: #e74c3c;  --secondary-color: #c0392b;  (red theme)
+       --primary-color: #27ae60;  --secondary-color: #1e8449;  (green theme) */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 24px 32px;
+      background-color: var(--primary-color);
+      color: var(--text-light);
+      text-align: center;
+    }
+    header h1 { font-size: 22px; }
+    main {
+      flex: 1;
+      padding: 32px;
+      max-width: 800px;
+      margin: 0 auto;
+      width: 100%;
+      border-left: 4px solid var(--primary-color);
+      border-right: 4px solid var(--primary-color);
+    }
+    main h2 { font-size: 20px; margin-bottom: 12px; color: var(--secondary-color); }
+    main p { font-size: 16px; line-height: 1.6; }
+    footer {
+      padding: 20px 32px;
+      background-color: var(--secondary-color);
+      color: var(--text-light);
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Page Header</h1>
+  </header>
+  <main>
+    <h2>Main Content</h2>
+    <p>This page uses CSS variables for theme consistency. The primary color, secondary color, and text color are defined in :root. Change the values of --primary-color, --secondary-color, and --text-color to update the entire page theme.</p>
+  </main>
+  <footer>
+    <p>Footer — styled with CSS variables</p>
+  </footer>
+</body>
+</html>

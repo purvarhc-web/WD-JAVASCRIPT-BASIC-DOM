@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Post Layout - CSS Grid</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .blog-layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas:
+        "main sidebar"
+        "main sidebar"
+        "footer footer";
+      gap: 0;
+      min-height: 100vh;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .main-content {
+      grid-area: main;
+      padding-right: 32px;
+    }
+
+    .main-content h1 {
+      font-size: 24px;
+      color: #2c3e50;
+      margin-bottom: 16px;
+    }
+
+    .main-content .meta {
+      font-size: 12px;
+      color: #7f8c8d;
+      margin-bottom: 20px;
+    }
+
+    .main-content p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #34495e;
+      margin-bottom: 16px;
+    }
+
+    .sidebar {
+      grid-area: sidebar;
+      background-color: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 8px;
+      padding: 20px;
+      height: fit-content;
+    }
+
+    .sidebar h3 {
+      font-size: 16px;
+      color: #2c3e50;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #3498db;
+    }
+
+    .related-list {
+      list-style: none;
+    }
+
+    .related-list li {
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .related-list a {
+      color: #2980b9;
+      text-decoration: none;
+    }
+
+    .related-list a:hover {
+      text-decoration: underline;
+    }
+
+    .blog-footer {
+      grid-area: footer;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid #e0e0e0;
+      font-size: 12px;
+      color: #7f8c8d;
+    }
+
+    @media (max-width: 768px) {
+      .blog-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        grid-template-areas:
+          "main"
+          "sidebar"
+          "footer";
+        padding: 16px;
+      }
+
+      .main-content {
+        padding-right: 0;
+        margin-bottom: 24px;
+      }
+
+      .sidebar {
+        margin-bottom: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="blog-layout">
+    <article class="main-content">
+      <h1>Blog Post Title</h1>
+      <p class="meta">Posted on March 16, 2025 · 5 min read</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis.</p>
+    </article>
+    <aside class="sidebar">
+      <h3>Related Posts</h3>
+      <ul class="related-list">
+        <li><a href="#">First related post title</a></li>
+        <li><a href="#">Second related post title</a></li>
+        <li><a href="#">Third related post title</a></li>
+      </ul>
+    </aside>
+    <footer class="blog-footer">
+      © 2025 Blog. All rights reserved.
+    </footer>
+  </div>
+</body>
+</html>

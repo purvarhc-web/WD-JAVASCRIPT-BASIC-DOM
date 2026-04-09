@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 3 - Arithmetic & Logical Operators</title>
+  <link rel="stylesheet" href="assignment-2-style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>Arithmetic and logical operators</h1>
+      <p>Examples using variables and operators</p>
+    </header>
+
+    <main class="content">
+      <section class="card">
+        <h2>Arithmetic operators</h2>
+        <div class="ops-grid">
+          <div class="ops-section">
+            <h3>Examples</h3>
+            <div id="arithmeticOutput" class="op-item"></div>
+          </div>
+          <div class="ops-section">
+            <h3>Expressions used</h3>
+            <div id="arithmeticCode" class="op-item"></div>
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Logical operators (&&, ||, !)</h2>
+        <div class="ops-grid">
+          <div class="ops-section">
+            <h3>Examples</h3>
+            <div id="logicalOutput" class="op-item"></div>
+          </div>
+          <div class="ops-section">
+            <h3>Expressions used</h3>
+            <div id="logicalCode" class="op-item"></div>
+          </div>
+        </div>
+      </section>
+      <button type="button" class="btn" id="runOpsBtn">Run operator examples</button>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("runOpsBtn").addEventListener("click", function () {
+      // Variables for arithmetic
+      var a = 15;
+      var b = 4;
+
+      // Arithmetic operators
+      var sum = a + b;
+      var diff = a - b;
+      var product = a * b;
+      var quotient = a / b;
+      var remainder = a % b;
+
+      var arithmeticResults = [
+        "a + b = " + sum,
+        "a - b = " + diff,
+        "a * b = " + product,
+        "a / b = " + quotient,
+        "a % b = " + remainder
+      ];
+      var arithmeticExpr = [
+        "a + b",
+        "a - b",
+        "a * b",
+        "a / b",
+        "a % b"
+      ];
+
+      document.getElementById("arithmeticOutput").innerHTML = arithmeticResults.join("<br>");
+      document.getElementById("arithmeticCode").innerHTML = arithmeticExpr.join("<br>");
+
+      // Logical operators - using boolean and truthy values
+      var x = true;
+      var y = false;
+      var num = 10;
+
+      var andResult = x && y;        // true && false => false
+      var orResult = x || y;        // true || false => true
+      var notX = !x;                 // !true => false
+      var notY = !y;                 // !false => true
+      var andNum = num > 5 && num < 15;  // true && true => true
+      var orNum = num < 5 || num > 8;    // false || true => true
+
+      var logicalResults = [
+        "true && false = " + andResult,
+        "true || false = " + orResult,
+        "!true = " + notX,
+        "!false = " + notY,
+        "(10 > 5 && 10 < 15) = " + andNum,
+        "(10 < 5 || 10 > 8) = " + orNum
+      ];
+      var logicalExpr = [
+        "x && y",
+        "x || y",
+        "!x",
+        "!y",
+        "num > 5 && num < 15",
+        "num < 5 || num > 8"
+      ];
+
+      document.getElementById("logicalOutput").innerHTML = logicalResults.join("<br>");
+      document.getElementById("logicalCode").innerHTML = logicalExpr.join("<br>");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 3 - External JS & CSS</title>
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>External JavaScript Demo</h1>
+    <p class="subtitle">This page uses an external <code>style.css</code> and <code>script.js</code> file.</p>
+    <button class="btn" id="welcomeBtn">Show Welcome Message</button>
+    <p id="message"></p>
+  </div>
+
+  <!-- External JavaScript - placed before closing body for correct DOM loading -->
+  <script src="script.js"></script>
+</body>
+</html>

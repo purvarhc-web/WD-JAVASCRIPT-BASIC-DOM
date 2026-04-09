@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 4: Chained Animations</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #232526 0%, #414345 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 2rem;
+      color: #eee;
+    }
+    h1 {
+      text-align: center;
+      color: #00d9ff;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      text-align: center;
+      color: #888;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .demo-area {
+      max-width: 400px;
+      margin: 0 auto 2rem;
+      text-align: center;
+    }
+    .chain-box {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 1.5rem;
+      background: linear-gradient(135deg, #00d9ff, #0099cc);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 217, 255, 0.3);
+    }
+    button {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #00d9ff;
+      color: #1a1a1a;
+      font-weight: 600;
+      transition: transform 0.2s, background 0.2s;
+    }
+    button:hover {
+      background: #33e0ff;
+      transform: translateY(-2px);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .steps {
+      max-width: 420px;
+      margin: 0 auto;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      font-size: 0.9rem;
+      color: #bbb;
+    }
+    .steps strong {
+      color: #00d9ff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Practical 4: Chained Animations</h1>
+  <p class="subtitle">One button runs a sequence: fadeOut → delay → fadeIn → slideUp → delay → slideDown</p>
+  <div class="demo-area">
+    <div class="chain-box" id="chainBox"></div>
+    <button id="runChain">Run chained animation</button>
+  </div>
+  <div class="steps">
+    <strong>Sequence:</strong><br>
+    1. Fade out (500ms) → 2. Pause (300ms) → 3. Fade in (500ms) → 4. Slide up (500ms) → 5. Pause (300ms) → 6. Slide down (500ms)
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(document).ready(function() {
+      var $box = $("#chainBox");
+      var $btn = $("#runChain");
+
+      $("#runChain").on("click", function() {
+        $btn.prop("disabled", true);
+        $box
+          .fadeOut(500)
+          .delay(300)
+          .fadeIn(500)
+          .slideUp(500)
+          .delay(300)
+          .slideDown(500, function() {
+            $btn.prop("disabled", false);
+          });
+      });
+    });
+  </script>
+</body>
+</html>
